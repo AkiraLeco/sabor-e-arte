@@ -6,7 +6,7 @@ const Counter = mongoose.model(
 );
 
 export async function nextSequence(name) {
-  const c = await Counter.findByIdAndUpdate(name, { $inc: { seq: 1 } }, { new: true, upsert: true });
+  const c = await Counter.findByIdAndUpdate(name, { $inc: { seq: 1 } }, { returnDocument: 'after', upsert: true });
   return c.seq;
 }
 

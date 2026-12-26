@@ -62,7 +62,7 @@ export const listarMensagens = asyncHandler(async (_req, res) => {
 });
 
 export const marcarMensagem = asyncHandler(async (req, res) => {
-  const m = await Message.findByIdAndUpdate(req.params.id, { lida: req.body.lida !== false }, { new: true });
+  const m = await Message.findByIdAndUpdate(req.params.id, { lida: req.body.lida !== false }, { returnDocument: 'after' });
   if (!m) throw new AppError('Mensagem não encontrada.', 404);
   res.json(m);
 });
@@ -77,7 +77,7 @@ export const listarAvaliacoesAdmin = asyncHandler(async (_req, res) => {
 });
 
 export const moderarAvaliacao = asyncHandler(async (req, res) => {
-  const r = await Review.findByIdAndUpdate(req.params.id, { aprovada: req.body.aprovada !== false }, { new: true });
+  const r = await Review.findByIdAndUpdate(req.params.id, { aprovada: req.body.aprovada !== false }, { returnDocument: 'after' });
   if (!r) throw new AppError('Avaliação não encontrada.', 404);
   res.json(r);
 });

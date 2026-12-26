@@ -20,7 +20,7 @@ export const atualizar = asyncHandler(async (req, res) => {
   const cat = await Category.findByIdAndUpdate(
     req.params.id,
     { ...req.body, slug: slugify(req.body.nome) },
-    { new: true, runValidators: true }
+    { returnDocument: 'after', runValidators: true }
   );
   if (!cat) throw new AppError('Categoria não encontrada.', 404);
   res.json(cat);

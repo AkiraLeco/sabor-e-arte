@@ -85,7 +85,7 @@ Em produção o servidor **recusa iniciar** se `JWT_SECRET` tiver menos de 32 ca
 | Campo | Valor padrão |
 | --- | --- |
 | E-mail | `admin@restaurante.local` |
-| Senha | `Admin@123456` |
+| Senha | a que aparece no terminal na primeira execução (ou defina `ADMIN_PASSWORD` no `.env`) |
 
 **Como alterar** (faça antes de publicar):
 

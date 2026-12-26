@@ -11,10 +11,9 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-userSchema.pre('save', async function (next) {
-  if (!this.isModified('senha')) return next();
+userSchema.pre('save', async function () {
+  if (!this.isModified('senha')) return;
   this.senha = await bcrypt.hash(this.senha, 12);
-  next();
 });
 
 userSchema.methods.conferirSenha = function (plain) {

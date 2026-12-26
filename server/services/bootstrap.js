@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import User from '../models/User.js';
 import Category from '../models/Category.js';
 import Product from '../models/Product.js';
@@ -10,13 +11,14 @@ import { categorias, produtos, avaliacoesDemo } from './seedData.js';
 // Cria o administrador inicial (apenas desenvolvimento) caso não exista nenhum
 export async function ensureAdmin() {
   if (await User.exists({})) return;
-  if (env.isProd && env.adminPassword === 'Admin@123456') {
+  if (env.isProd && (!env.adminPassword || env.adminPassword === 'Admin@123456')) {
     console.warn('⚠️  Defina ADMIN_EMAIL e ADMIN_PASSWORD no .env antes de criar o administrador em produção.');
     return;
   }
-  await User.create({ nome: 'Administrador', email: env.adminEmail, senha: env.adminPassword });
+  const senha = env.adminPassword || `${crypto.randomBytes(9).toString('base64url')}a1`;
+  await User.create({ nome: 'Administrador', email: env.adminEmail, senha });
   console.log(`👤 Administrador criado: ${env.adminEmail}`);
-  if (!env.isProd) console.log('   (senha de desenvolvimento — altere no .env e no painel antes de publicar)');
+  if (!env.adminPassword) console.log(`   Senha gerada (anote, não será mostrada de novo): ${senha}`);
 }
 
 // Recria categorias, produtos e avaliações demonstrativas. Pedidos e usuários não são tocados.

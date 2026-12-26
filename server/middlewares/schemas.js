@@ -70,8 +70,7 @@ export const pedidoSchema = z.object({
       complemento: texto(60).optional().default(''),
       bairro: texto(60).optional().default(''),
     })
-    .optional()
-    .default({}),
+    .prefault({}),
   itens: z
     .array(
       z.object({
